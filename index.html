@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BMI Calculator</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e3f2fd,
+                    #f5f7fa
+                );
+
+            min-height: 100vh;
+
+            padding: 30px 15px;
+
+            color: #333;
+        }
+
+
+        .page {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+
+        .calculator-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.12);
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .bmi-image {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .icon {
+
+            font-size: 45px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .header h1 {
+
+            margin: 0;
+
+            color: #1565c0;
+
+            font-size: 34px;
+        }
+
+
+        .header p {
+
+            color: #777;
+
+            margin-top: 8px;
+
+            font-size: 15px;
+        }
+
+
+        /* FORM */
+
+        .form {
+
+            max-width: 500px;
+
+            margin: auto;
+        }
+
+
+        .input-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+
+        input:focus {
+
+            border-color: #1565c0;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(21, 101, 192, 0.12);
+        }
+
+
+        /* BUTTONS */
+
+        .button-group {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        button {
+
+            flex: 1;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 9px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .calculate-button {
+
+            background: #1565c0;
+
+            color: white;
+        }
+
+
+        .calculate-button:hover {
+
+            background: #0d47a1;
+        }
+
+
+        .reset-button {
+
+            background: #777;
+
+            color: white;
+        }
+
+
+        .reset-button:hover {
+
+            background: #555;
+        }
+
+
+        /* ERROR */
+
+        .error {
+
+            text-align: center;
+
+            color: #d32f2f;
+
+            margin-top: 15px;
+
+            font-size: 14px;
+        }
+
+
+        /* RESULT */
+
+        #result {
+
+            display: none;
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            background: #f7fbff;
+
+            text-align: center;
+        }
+
+
+        .result-title {
+
+            color: #666;
+
+            font-size: 15px;
+        }
+
+
+        #bmiValue {
+
+            font-size: 45px;
+
+            font-weight: bold;
+
+            color: #1565c0;
+
+            margin: 5px 0;
+        }
+
+
+        #category {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+
+        .underweight {
+
+            color: #2196f3;
+        }
+
+
+        .normal {
+
+            color: #2e7d32;
+        }
+
+
+        .overweight {
+
+            color: #f57c00;
+        }
+
+
+        .obese {
+
+            color: #d32f2f;
+        }
+
+
+        /* BMI SCALE */
+
+        .bmi-scale {
+
+            display: flex;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            margin-top: 15px;
+        }
+
+
+        .scale-item {
+
+            flex: 1;
+
+            color: white;
+
+            padding: 10px 3px;
+
+            text-align: center;
+
+            font-size: 10px;
+        }
+
+
+        .scale-item strong {
+
+            display: block;
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .scale-underweight {
+
+            background: #2196f3;
+        }
+
+
+        .scale-normal {
+
+            background: #4caf50;
+        }
+
+
+        .scale-overweight {
+
+            background: #ff9800;
+        }
+
+
+        .scale-obese {
+
+            background: #f44336;
+        }
+
+
+        /* HISTORY */
+
+        .history {
+
+            margin-top: 35px;
+        }
+
+
+        .history h2 {
+
+            text-align: center;
+
+            color: #1565c0;
+
+            font-size: 23px;
+        }
+
+
+        .history-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 15px;
+        }
+
+
+        .history-table th,
+        .history-table td {
+
+            padding: 10px;
+
+            border-bottom: 1px solid #ddd;
+
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+
+        .history-table th {
+
+            background: #1565c0;
+
+            color: white;
+        }
+
+
+        .clear-history {
+
+            display: block;
+
+            margin: 15px auto 0;
+
+            background: #d32f2f;
+
+            color: white;
+
+            padding: 10px 20px;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+        }
+
+
+        .clear-history:hover {
+
+            background: #b71c1c;
+        }
+
+
+        .empty-history {
+
+            text-align: center;
+
+            color: #888;
+
+            margin-top: 15px;
+        }
+
+
+        /* FOOTER */
+
+        .info {
+
+            text-align: center;
+
+            color: #777;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            margin-top: 30px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding: 15px 10px;
+            }
+
+
+            .calculator-card {
+
+                padding: 25px 18px;
+            }
+
+
+            .header h1 {
+
+                font-size: 28px;
+            }
+
+
+            .bmi-image {
+
+                height: 170px;
+            }
+
+
+            .button-group {
+
+                flex-direction: column;
+            }
+
+
+            .history-table th,
+            .history-table td {
+
+                padding: 7px 3px;
+
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <div class="calculator-card">
+
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+
+            <!-- YOUR IMAGE -->
+
+            <img
+                src="/bmi-image.jpg"
+                alt="BMI health image"
+                class="bmi-image"
+            >
+
+
+            <div class="icon">
+                ⚖️
+            </div>
+
+
+            <h1>
+                BMI Calculator
+            </h1>
+
+
+            <p>
+                Calculate and monitor your Body Mass Index
+            </p>
+
+
+        </div>
+
+
+        <!-- INPUT FORM -->
+
+        <div class="form">
+
+
+            <div class="input-group">
+
+                <label for="weight">
+                    Weight (kg)
+                </label>
+
+
+                <input
+                    type="number"
+                    id="weight"
+                    placeholder="Enter your weight"
+                    min="1"
+                    step="0.1"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="height">
+                    Height (cm)
+                </label>
+
+
+                <input
+                    type="number"
+                    id="height"
+                    placeholder="Enter your height"
+                    min="1"
+                    step="0.1"
+                >
+
+            </div>
+
+
+            <div class="button-group">
+
+
+                <button
+                    class="calculate-button"
+                    onclick="calculateBMI()"
+                >
+                    Calculate BMI
+                </button>
+
+
+                <button
+                    class="reset-button"
+                    onclick="resetCalculator()"
+                >
+                    Reset
+                </button>
+
+
+            </div>
+
+
+            <div
+                id="error"
+                class="error"
+            ></div>
+
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div id="result">
+
+
+            <div class="result-title">
+                Your BMI
+            </div>
+
+
+            <div id="bmiValue">
+                0
+            </div>
+
+
+            <div id="category">
+            </div>
+
+
+            <!-- BMI SCALE -->
+
+            <div class="bmi-scale">
+
+
+                <div
+                    class="scale-item
+                           scale-underweight"
+                >
+
+                    <strong>
+                        &lt; 18.5
+                    </strong>
+
+                    Underweight
+
+                </div>
+
+
+                <div
+                    class="scale-item
+                           scale-normal"
+                >
+
+                    <strong>
+                        18.5 - 24.9
+                    </strong>
+
+                    Normal
+
+                </div>
+
+
+                <div
+                    class="scale-item
+                           scale-overweight"
+                >
+
+                    <strong>
+                        25 - 29.9
+                    </strong>
+
+                    Overweight
+
+                </div>
+
+
+                <div
+                    class="scale-item
+                           scale-obese"
+                >
+
+                    <strong>
+                        30+
+                    </strong>
+
+                    Obese
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- HISTORY -->
+
+        <div class="history">
+
+
+            <h2>
+                BMI History
+            </h2>
+
+
+            <div id="historyContainer">
+
+                <p class="empty-history">
+                    No calculations yet.
+                </p>
+
+            </div>
+
+
+            <button
+                class="clear-history"
+                onclick="clearHistory()"
+            >
+                Clear History
+            </button>
+
+
+        </div>
+
+
+        <p class="info">
+
+            BMI is a general screening measure and does not
+            replace professional medical advice.
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    /* ==========================
+       CALCULATE BMI
+    ========================== */
+
+    async function calculateBMI() {
+
+
+        const weight =
+            document.getElementById(
+                "weight"
+            ).value;
+
+
+        const height =
+            document.getElementById(
+                "height"
+            ).value;
+
+
+        const error =
+            document.getElementById(
+                "error"
+            );
+
+
+        const result =
+            document.getElementById(
+                "result"
+            );
+
+
+        error.textContent = "";
+
+
+        /* VALIDATION */
+
+        if (!weight || !height) {
+
+            error.textContent =
+                "Please enter both weight and height.";
+
+            result.style.display =
+                "none";
+
+            return;
+        }
+
+
+        if (weight <= 0 || height <= 0) {
+
+            error.textContent =
+                "Please enter valid positive values.";
+
+            result.style.display =
+                "none";
+
+            return;
+        }
+
+
+        try {
+
+
+            /* SEND DATA TO FASTAPI */
+
+            const response =
+                await fetch(
+                    `/api/calculate?weight=${weight}&height=${height}`
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Server error"
+                );
+
+            }
+
+
+            const data =
+                await response.json();
+
+
+            /* SHOW RESULT */
+
+            result.style.display =
+                "block";
+
+
+            document.getElementById(
+                "bmiValue"
+            ).textContent =
+                data.bmi;
+
+
+            const category =
+                document.getElementById(
+                    "category"
+                );
+
+
+            category.textContent =
+                data.category;
+
+
+            category.className = "";
+
+
+            /* CATEGORY COLOR */
+
+            if (
+                data.category ===
+                "Underweight"
+            ) {
+
+                category.classList.add(
+                    "underweight"
+                );
+
+            }
+
+
+            else if (
+                data.category ===
+                "Normal weight"
+            ) {
+
+                category.classList.add(
+                    "normal"
+                );
+
+            }
+
+
+            else if (
+                data.category ===
+                "Overweight"
+            ) {
+
+                category.classList.add(
+                    "overweight"
+                );
+
+            }
+
+
+            else {
+
+                category.classList.add(
+                    "obese"
+                );
+
+            }
+
+
+            /* SAVE RESULT */
+
+            saveHistory(
+                weight,
+                height,
+                data.bmi,
+                data.category
+            );
+
+
+            displayHistory();
+
+        }
+
+
+        catch (error) {
+
+            result.style.display =
+                "none";
+
+
+            document.getElementById(
+                "error"
+            ).textContent =
+                "Unable to connect to the BMI server.";
+
+        }
+
+    }
+
+
+
+    /* ==========================
+       RESET
+    ========================== */
+
+    function resetCalculator() {
+
+
+        document.getElementById(
+            "weight"
+        ).value = "";
+
+
+        document.getElementById(
+            "height"
+        ).value = "";
+
+
+        document.getElementById(
+            "result"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "error"
+        ).textContent =
+            "";
+
+
+        document.getElementById(
+            "bmiValue"
+        ).textContent =
+            "";
+
+
+        document.getElementById(
+            "category"
+        ).textContent =
+            "";
+
+    }
+
+
+
+    /* ==========================
+       SAVE HISTORY
+    ========================== */
+
+    function saveHistory(
+        weight,
+        height,
+        bmi,
+        category
+    ) {
+
+
+        let history =
+            JSON.parse(
+                localStorage.getItem(
+                    "bmiHistory"
+                )
+            ) || [];
+
+
+        const record = {
+
+            date:
+                new Date()
+                    .toLocaleString(),
+
+            weight:
+                weight,
+
+            height:
+                height,
+
+            bmi:
+                bmi,
+
+            category:
+                category
+
+        };
+
+
+        history.unshift(record);
+
+
+        /* Keep last 10 calculations */
+
+        if (history.length > 10) {
+
+            history =
+                history.slice(0, 10);
+
+        }
+
+
+        localStorage.setItem(
+            "bmiHistory",
+            JSON.stringify(history)
+        );
+
+    }
+
+
+
+    /* ==========================
+       DISPLAY HISTORY
+    ========================== */
+
+    function displayHistory() {
+
+
+        const container =
+            document.getElementById(
+                "historyContainer"
+            );
+
+
+        let history =
+            JSON.parse(
+                localStorage.getItem(
+                    "bmiHistory"
+                )
+            ) || [];
+
+
+        if (history.length === 0) {
+
+            container.innerHTML = `
+
+                <p class="empty-history">
+                    No calculations yet.
+                </p>
+
+            `;
+
+            return;
+        }
+
+
+        let table = `
+
+            <table class="history-table">
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Weight</th>
+
+                    <th>Height</th>
+
+                    <th>BMI</th>
+
+                    <th>Category</th>
+
+                </tr>
+
+        `;
+
+
+        history.forEach(
+            function(record) {
+
+
+                table += `
+
+                    <tr>
+
+                        <td>
+                            ${record.date}
+                        </td>
+
+                        <td>
+                            ${record.weight} kg
+                        </td>
+
+                        <td>
+                            ${record.height} cm
+                        </td>
+
+                        <td>
+                            ${record.bmi}
+                        </td>
+
+                        <td>
+                            ${record.category}
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+        );
+
+
+        table += `
+
+            </table>
+
+        `;
+
+
+        container.innerHTML =
+            table;
+
+    }
+
+
+
+    /* ==========================
+       CLEAR HISTORY
+    ========================== */
+
+    function clearHistory() {
+
+
+        localStorage.removeItem(
+            "bmiHistory"
+        );
+
+
+        displayHistory();
+
+    }
+
+
+
+    /* LOAD HISTORY WHEN PAGE OPENS */
+
+    displayHistory();
+
+
+</script>
+
+
+</body>
+
+</html>
